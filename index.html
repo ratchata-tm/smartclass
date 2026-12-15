@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<title>SMART CLASSROOM</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#18266a">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="SMART CLASSROOM">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<style>
+html,body{margin:0;height:100%;background:#18266a;overflow:hidden}
+#app{position:fixed;inset:0;width:100%;height:100%;border:0;background:#fff}
+#splash{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;background:linear-gradient(180deg,#18266a,#2f5bd8);color:#fff;font-family:'Noto Sans Thai Looped','Sarabun',system-ui,sans-serif;text-align:center;padding:24px;transition:opacity .35s}
+#splash img{width:112px;height:112px;border-radius:26px;box-shadow:0 6px 20px rgba(0,0,0,.35)}
+#splash b{font-size:1.25rem;letter-spacing:.08em}
+#splash a{color:#ffd45a}
+#splash.off{opacity:0;pointer-events:none}
+#setup{max-width:420px;line-height:1.6;font-size:.95rem}
+</style>
+</head>
+<body>
+<div id="splash"><img src="icon-192.png" alt=""><b>SMART CLASSROOM</b><span id="sMsg">กำลังเปิดห้องเรียน…</span><span id="sLink" hidden><a id="aOpen" href="#" target="_top">เปิดแบบปกติ</a></span></div>
+<script>
+/* ===== ตั้งค่าตรงนี้บรรทัดเดียว: ใส่ลิงก์เว็บแอป (ลงท้าย /exec) จาก Deploy → Manage deployments ===== */
+var APP_URL = 'วางลิงก์เว็บแอป Apps Script ที่ลงท้าย /exec ที่นี่';
+/* =========================================================================================== */
+(function () {
+  var ok = /^https:\/\/script\.google\.com\/(macros\/s\/[\w-]+|a\/macros\/[\w.-]+\/s\/[\w-]+)\/exec$/.test(APP_URL) || /^http:\/\/localhost[:\/]/.test(APP_URL);
+  var sp = document.getElementById('sMsg');
+  if (!ok) { sp.innerHTML = '<div id="setup">ยังไม่ได้ตั้งลิงก์เว็บแอป<br>เปิดไฟล์ <b>index.html</b> แล้วแก้บรรทัด <b>APP_URL</b></div>'; return; }
+  var f = document.createElement('iframe');
+  f.id = 'app'; f.title = 'SMART CLASSROOM'; f.src = APP_URL;
+  f.setAttribute('allow', 'camera; microphone; fullscreen; clipboard-write; screen-wake-lock');
+  f.onload = function () { setTimeout(function () { document.getElementById('splash').classList.add('off'); }, 250); };
+  document.body.insertBefore(f, document.getElementById('splash'));
+  var a = document.getElementById('aOpen'); a.href = APP_URL;
+  setTimeout(function () { if (!document.getElementById('splash').classList.contains('off')) document.getElementById('sLink').hidden = false; }, 9000);
+})();
+if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(function () {});
+</script>
+</body>
+</html>
