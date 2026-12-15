@@ -13,8 +13,10 @@
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <style>
-html,body{margin:0;height:100%;background:#18266a;overflow:hidden}
-#app{position:fixed;inset:0;width:100%;height:100%;border:0;background:#fff}
+html,body{margin:0;height:100%;overflow:hidden;background:#f0f4fd;background:linear-gradient(180deg,#18266a 0,#18266a env(safe-area-inset-top,0px),#f0f4fd env(safe-area-inset-top,0px))}
+/* เว้นขอบบน-ล่างตามรอยบาก/แถบสถานะ/แถบ home ของมือถือ ไม่ให้เนื้อหาถูกบัง (แถบบนกลืนกับหัวเว็บสีน้ำเงิน แถบล่างเป็นสีพื้นหน้าเว็บ) */
+#box{position:fixed;left:0;right:0;top:0;bottom:0;top:env(safe-area-inset-top,0px);bottom:env(safe-area-inset-bottom,0px);background:#f0f4fd}
+#app{display:block;width:100%;height:100%;border:0;background:#f0f4fd}
 #splash{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;background:linear-gradient(180deg,#18266a,#2f5bd8);color:#fff;font-family:'Noto Sans Thai Looped','Sarabun',system-ui,sans-serif;text-align:center;padding:24px;transition:opacity .35s}
 #splash img{width:112px;height:112px;border-radius:26px;box-shadow:0 6px 20px rgba(0,0,0,.35)}
 #splash b{font-size:1.25rem;letter-spacing:.08em}
@@ -37,7 +39,8 @@ var APP_URL = 'https://script.google.com/macros/s/AKfycbxGdiipCLLqtjuFpy9c-3I856
   f.id = 'app'; f.title = 'SMART CLASSROOM'; f.src = APP_URL;
   f.setAttribute('allow', 'camera; microphone; fullscreen; clipboard-write; screen-wake-lock');
   f.onload = function () { setTimeout(function () { document.getElementById('splash').classList.add('off'); }, 250); };
-  document.body.insertBefore(f, document.getElementById('splash'));
+  var box = document.createElement('div'); box.id = 'box'; box.appendChild(f);
+  document.body.insertBefore(box, document.getElementById('splash'));
   var a = document.getElementById('aOpen'); a.href = APP_URL;
   setTimeout(function () { if (!document.getElementById('splash').classList.contains('off')) document.getElementById('sLink').hidden = false; }, 9000);
 })();
