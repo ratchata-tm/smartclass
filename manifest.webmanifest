@@ -1,6 +1,6 @@
 {
-  "name": "SMART CLASSROOM",
-  "short_name": "SMART CLASS",
+  "name": "Chinese Classrooms",
+  "short_name": "Chinese Classrooms",
   "description": "ตรวจงาน ส่งงาน วิชาภาษาจีน โรงเรียนท่าใหม่ พูลสวัสดิ์ราษฎร์นุกูล",
   "lang": "th",
   "start_url": "./index.html",
