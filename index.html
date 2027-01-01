@@ -13,12 +13,20 @@
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <style>
-html,body{margin:0;height:100%;overflow:hidden;overscroll-behavior:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent;background:#f0f4fd;background:linear-gradient(180deg,#18266a 0,#18266a env(safe-area-inset-top,0px),#f0f4fd env(safe-area-inset-top,0px))}
-/* เว้นขอบบน-ล่างตามรอยบาก/แถบสถานะ/แถบ home ของมือถือ ไม่ให้เนื้อหาถูกบัง (แถบบนกลืนกับหัวเว็บสีน้ำเงิน แถบล่างเป็นสีพื้นหน้าเว็บ) */
-#box{position:fixed;left:0;right:0;top:0;bottom:0;top:env(safe-area-inset-top,0px);bottom:env(safe-area-inset-bottom,0px);background:#f0f4fd;overflow:hidden}
+/* iOS 26 คำนวณความสูงหน้าต่างของแอปบนหน้าจอโฮมสั้นไปเท่าแถบสถานะด้านบน → เกิดแถบขาวล่าง
+   --H = ความสูงจริงของจอ (เครื่องที่ไม่มีปัญหาได้ค่าเท่าเดิม) */
+:root{--sat:env(safe-area-inset-top,0px);--sab:env(safe-area-inset-bottom,0px);--H:100%}
+html.sa{--H:100vh}
+@supports(height:100lvh){html.sa{--H:min(100lvh,calc(100dvh + env(safe-area-inset-top,0px)))}}
+html,body{margin:0;overflow:hidden;overscroll-behavior:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent;background-color:#f0f4fd}
+html{height:var(--H)} body{position:relative;height:var(--H)}
+#sfill{position:fixed;left:0;right:0;top:0;height:var(--sat);background:#18266a;z-index:3;transition:background-color .2s}
+#box{position:absolute;left:0;right:0;top:var(--sat);height:calc(var(--H) - var(--sat) - var(--sab));background:#f0f4fd;overflow:hidden}
+#box.full{height:calc(var(--H) - var(--sat))}   /* ตัวแอปเว้นขอบล่างเองแล้ว → ใช้พื้นที่เต็มถึงขอบจอ */
+#pb{position:absolute;visibility:hidden;width:0;height:var(--sab)}
 /* iframe สูงเกินกรอบเท่าความสูงแถบเตือนของ Google แล้วดึงขึ้น → แถบเตือนถูกซ่อนนอกกรอบ (ค่า 0 ถ้าไม่มีแถบ) */
 #app{display:block;width:100%;height:100%;border:0;background:#f0f4fd}
-#splash{position:fixed;inset:0;z-index:5;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;background:linear-gradient(180deg,#18266a,#2f5bd8);color:#fff;font-family:'Noto Sans Thai Looped','Sarabun',system-ui,sans-serif;text-align:center;padding:24px;transition:opacity .35s}
+#splash{position:absolute;left:0;right:0;top:0;height:var(--H);box-sizing:border-box;z-index:5;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;background:linear-gradient(180deg,#18266a,#2f5bd8);color:#fff;font-family:'Noto Sans Thai Looped','Sarabun',system-ui,sans-serif;text-align:center;padding:24px;transition:opacity .35s}
 #splash img{width:112px;height:112px;border-radius:26px;box-shadow:0 6px 20px rgba(0,0,0,.35)}
 #splash b{font-size:1.25rem;letter-spacing:.08em}
 #splash a{color:#ffd45a}
@@ -32,10 +40,21 @@ html,body{margin:0;height:100%;overflow:hidden;overscroll-behavior:none;-webkit-
 #inst .r{display:flex;gap:8px;justify-content:flex-end}
 #inst button{font:inherit;font-weight:700;border:0;border-radius:14px;padding:9px 16px;cursor:pointer;background:#e8eeff;color:#18266a}
 #inst button.go{background:#2f5bd8;color:#fff}
+/* กล้องสแกน QR เช็กชื่อ */
+#scan{position:absolute;left:0;right:0;top:0;height:var(--H);z-index:8;background:#05081c;color:#fff;overflow:hidden;font-family:'Noto Sans Thai Looped','Sarabun',system-ui,sans-serif}
+#scan[hidden]{display:none}
+#scan video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+#scan .t{position:absolute;left:0;right:0;top:0;display:flex;justify-content:space-between;align-items:center;padding:calc(10px + var(--sat)) 14px 24px;background:linear-gradient(180deg,rgba(5,8,28,.85),rgba(5,8,28,0));font-size:1.1rem}
+#scan .b{position:absolute;left:0;right:0;bottom:0;display:flex;flex-direction:column;align-items:center;gap:12px;text-align:center;font-weight:600;line-height:1.45;padding:28px 16px calc(20px + var(--sab));background:linear-gradient(0deg,rgba(5,8,28,.92),rgba(5,8,28,0))}
+#scan button{font:inherit;font-weight:700;border:1.5px solid rgba(255,255,255,.7);border-radius:14px;min-width:46px;min-height:46px;padding:6px 14px;color:#fff;background:rgba(24,38,106,.8);cursor:pointer}
+#scan #scX{background:rgba(217,79,79,.95)}
+#scan .f{position:absolute;left:50%;top:46%;width:min(66vw,300px);aspect-ratio:1;transform:translate(-50%,-50%);border:4px solid #ffd75e;border-radius:22px;box-shadow:0 0 0 200vmax rgba(5,8,28,.35);pointer-events:none}
 </style>
 </head>
 <body>
 <div id="splash"><img src="icon-192.png" alt=""><b>Chinese Classrooms</b><span id="sMsg">กำลังเปิดห้องเรียน…</span><span id="sLink" hidden><a id="aOpen" href="#" target="_top">เปิดแบบปกติ</a></span></div>
+<div id="sfill"></div><div id="pb"></div>
+<div id="scan" hidden role="dialog" aria-label="สแกน QR เช็กชื่อ"><video id="scV" playsinline muted autoplay></video><div class="f"></div><div class="t"><b>สแกน QR เช็กชื่อ</b><button type="button" id="scX" aria-label="ปิดกล้อง">✕</button></div><div class="b"><div id="scM" aria-live="polite"></div><button type="button" id="scP">📸 ถ่ายรูป QR แทน</button></div></div>
 <div id="inst" hidden role="dialog" aria-label="ติดตั้งแอป"></div>
 <script>
 /* ===== ตั้งค่าตรงนี้บรรทัดเดียว: ใส่ลิงก์เว็บแอป (ลงท้าย /exec) จาก Deploy → Manage deployments ===== */
@@ -48,30 +67,84 @@ var APP_URL = 'https://script.google.com/macros/s/AKfycbxGdiipCLLqtjuFpy9c-3I856
   var f = document.createElement('iframe');
   f.id = 'app'; f.title = 'Chinese Classrooms'; f.src = APP_URL;
   f.setAttribute('allow', 'camera; microphone; fullscreen; clipboard-write; screen-wake-lock');
-  var cur = 0, shown = false;
+  var cur = 0, shown = false, app = null, appO = '';
+  var standalone = (window.navigator.standalone === true) || (window.matchMedia && matchMedia('(display-mode: standalone), (display-mode: fullscreen)').matches);
+  if (standalone) document.documentElement.classList.add('sa');
+  function send(m) { try { if (app) app.postMessage(m, appO); } catch (e) { /* แอปโหลดใหม่ */ } }
   function reveal() { if (shown) return; shown = true; setTimeout(function () { splash.classList.add('off'); }, 150); }
   /* ซ่อนแถบเตือน "สร้างโดยผู้ใช้ Google Apps Script": ตัวแอปส่งความสูงหน้าต่างของตัวเองมาให้
      ความสูงของ iframe − ความสูงของแอป = ความสูงแถบเตือน → ดัน iframe ขึ้นไปเท่านั้น (ไม่มีแถบ = ไม่ตัดอะไร) */
   function crop(b) {
-    b = Math.max(0, Math.min(90, Math.round(b)));
+    b = Math.round(b); if (b > 90) return;   /* ต่างมากผิดปกติ (เช่น แป้นพิมพ์เปิดอยู่) → ไม่ใช้ค่านี้ */
+    b = Math.max(0, b);
     if (b < 8) b = 0;
     if (b === cur) return; cur = b;
     f.style.marginTop = (-b) + 'px'; f.style.height = b ? 'calc(100% + ' + b + 'px)' : '100%';
   }
+  var box = document.createElement('div'); box.id = 'box'; box.appendChild(f);
+  /* ปิดแป้นพิมพ์แล้ว iPhone มักค้างหน้าที่ถูกเลื่อน → ดึงกลับตำแหน่งเดิม แล้ววัดความสูงใหม่ */
+  var vt = 0;
+  function settle() { clearTimeout(vt); vt = setTimeout(function () {
+    var vv = window.visualViewport; if (vv && window.innerHeight - vv.height > 120) return;
+    window.scrollTo(0, 0); document.documentElement.scrollTop = document.body.scrollTop = box.scrollTop = 0; send({ sc: 'ask' });
+  }, 250); }
+  window.addEventListener('resize', settle); window.addEventListener('orientationchange', settle); window.addEventListener('pageshow', settle);
+  if (window.visualViewport) visualViewport.addEventListener('resize', settle);
+
+  /* ----- กล้องสแกน QR: เปิดที่หน้านี้ เพราะกรอบของ Google ไม่ให้ใช้กล้อง · ภาพไม่ถูกบันทึกหรือส่งไปไหน ส่งเฉพาะรหัสเช็กชื่อให้แอป ----- */
+  var SC = { on: false, st: null, tm: 0, bad: 0 }, $i = function (x) { return document.getElementById(x); };
+  function scMsg(t) { $i('scM').textContent = t; }
+  function scanStop() { SC.on = false; clearTimeout(SC.tm); if (SC.st) SC.st.getTracks().forEach(function (t) { t.stop(); }); SC.st = null; $i('scV').srcObject = null; $i('scan').hidden = true; }
+  function scanFail(why) { scanStop(); send({ sc: 'scanfail', why: why }); }
+  function loadQR(cb, er) { if (window.jsQR) return cb(); var s = document.createElement('script'); s.src = 'jsqr.min.js'; s.onload = function () { if (window.jsQR) cb(); else er(); }; s.onerror = function () { s.remove(); er(); }; document.head.appendChild(s); }
+  function scanOpen() {
+    if (SC.on) return; SC.on = true; $i('scan').hidden = false; scMsg('กำลังเปิดกล้อง… ถ้ามีข้อความถาม ให้กด "อนุญาต"');
+    if (!(navigator.mediaDevices && navigator.mediaDevices.getUserMedia)) return scanFail('เบราว์เซอร์นี้เปิดกล้องไม่ได้');
+    navigator.mediaDevices.getUserMedia({ video: { facingMode: { ideal: 'environment' }, width: { ideal: 1280 }, height: { ideal: 720 } }, audio: false }).then(function (st) {
+      if (!SC.on) { st.getTracks().forEach(function (t) { t.stop(); }); return; }
+      SC.st = st; var v = $i('scV'); v.srcObject = st; var p = v.play(); if (p && p.catch) p.catch(function () {});
+      loadQR(function () { scMsg('เล็งกล้องไปที่ QR บนหน้าจอของครู'); scanLoop(); }, function () { scanFail('โหลดตัวอ่าน QR ไม่ได้'); });
+    }).catch(function (e) {
+      var n = e && e.name; if (SC.on) scanFail(n === 'NotAllowedError' ? 'ยังไม่ได้อนุญาตให้ใช้กล้อง' : n === 'NotFoundError' ? 'ไม่พบกล้อง' : 'เปิดกล้องไม่ได้');
+    });
+  }
+  var cv = document.createElement('canvas');
+  function scanLoop() {
+    if (!SC.on) return; var v = $i('scV');
+    if (v.readyState >= 2 && v.videoWidth) {
+      var k = Math.min(1, 640 / Math.max(v.videoWidth, v.videoHeight)), w = cv.width = Math.round(v.videoWidth * k), h = cv.height = Math.round(v.videoHeight * k), x = cv.getContext('2d', { willReadFrequently: true }), r = null;
+      try { x.drawImage(v, 0, 0, w, h); r = window.jsQR(x.getImageData(0, 0, w, h).data, w, h, { inversionAttempts: 'dontInvert' }); } catch (e) { r = null; }
+      if (r && r.data) {
+        var m = /[?&]ck=([0-9a-f.]{1,300})(?:&|$)/.exec(r.data);
+        if (m) { scanStop(); send({ sc: 'qr', t: '?ck=' + m[1] }); return; }
+        if (Date.now() - SC.bad > 1500) { SC.bad = Date.now(); scMsg('QR นี้ไม่ใช่ QR เช็กชื่อของห้องเรียน'); }
+      }
+    }
+    SC.tm = setTimeout(scanLoop, 120);
+  }
+  $i('scX').onclick = function () { scanStop(); send({ sc: 'scanx' }); };
+  $i('scP').onclick = function () { scanFail('ใช้การถ่ายรูปแทน'); };
+  document.addEventListener('visibilitychange', function () { if (document.hidden && SC.on && SC.st) { scanStop(); send({ sc: 'scanx' }); } });
+
   window.addEventListener('message', function (e) {
     if (!/^https:\/\/[\w-]+\.googleusercontent\.com$/.test(e.origin) && e.origin !== 'http://localhost' && !/^http:\/\/localhost:\d+$/.test(e.origin)) return;
-    var d = e.data; if (!d || d.sc !== 'vh' || typeof d.h !== 'number' || !(d.h > 100)) return;
-    crop(f.clientHeight - d.h); reveal();
+    var d = e.data; if (!d || typeof d !== 'object') return;
+    if (d.sc === 'vh' && typeof d.h === 'number' && d.h > 100) {
+      app = e.source; appO = e.origin;
+      crop(f.clientHeight - d.h); reveal();
+      if (d.v >= 57) { box.classList.add('full'); send({ sc: 'hi', scan: 1, sab: document.getElementById('pb').offsetHeight }); }
+    } else if (e.source !== app) return;
+    else if (d.sc === 'bg' && /^#[0-9a-f]{6}$/i.test(d.top)) {
+      document.getElementById('sfill').style.backgroundColor = d.top; document.querySelector('meta[name=theme-color]').content = d.top;
+    } else if (d.sc === 'scan') scanOpen();
   });
   f.onload = function () { setTimeout(reveal, 1600); };   /* รอข้อความวัดความสูงสักครู่ จะได้ไม่เห็นแถบเตือนวูบ */
-  var box = document.createElement('div'); box.id = 'box'; box.appendChild(f);
   document.body.insertBefore(box, splash);
   var a = document.getElementById('aOpen'); a.href = APP_URL;
   setTimeout(function () { if (!splash.classList.contains('off')) document.getElementById('sLink').hidden = false; }, 9000);
 
   /* ----- คำแนะนำติดตั้ง (ยังไม่ติดตั้ง / เปิดในเบราว์เซอร์ของ LINE ฯลฯ) ----- */
   var ua = navigator.userAgent || '', ios = /iPad|iPhone|iPod/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1);
-  var standalone = (window.navigator.standalone === true) || (window.matchMedia && matchMedia('(display-mode: standalone), (display-mode: fullscreen)').matches);
   var inApp = /Line\/|FBAN|FBAV|Instagram|MicroMessenger/i.test(ua);
   var inst = document.getElementById('inst'), deferred = null;
   function snoozed() { try { return Date.now() < Number(localStorage.getItem('sc_inst_snooze') || 0); } catch (e) { return false; } }
