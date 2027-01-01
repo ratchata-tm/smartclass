@@ -2,12 +2,12 @@
 <html lang="th">
 <head>
 <meta charset="utf-8">
-<title>Chinese Classrooms</title>
+<title>ห้องเรียนภาษาจีน</title>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#18266a">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="Chinese Classrooms">
+<meta name="apple-mobile-web-app-title" content="ห้องเรียนภาษาจีน">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
@@ -52,7 +52,7 @@ html{height:var(--H)} body{position:relative;height:var(--H)}
 </style>
 </head>
 <body>
-<div id="splash"><img src="icon-192.png" alt=""><b>Chinese Classrooms</b><span id="sMsg">กำลังเปิดห้องเรียน…</span><span id="sLink" hidden><a id="aOpen" href="#" target="_top">เปิดแบบปกติ</a></span></div>
+<div id="splash"><img src="icon-192.png" alt=""><b>ห้องเรียนภาษาจีน</b><span id="sMsg">กำลังเปิดห้องเรียน…</span><span id="sLink" hidden><a id="aOpen" href="#" target="_top">เปิดแบบปกติ</a></span></div>
 <div id="sfill"></div><div id="pb"></div>
 <div id="scan" hidden role="dialog" aria-label="สแกน QR เช็กชื่อ"><video id="scV" playsinline muted autoplay></video><div class="f"></div><div class="t"><b>สแกน QR เช็กชื่อ</b><button type="button" id="scX" aria-label="ปิดกล้อง">✕</button></div><div class="b"><div id="scM" aria-live="polite"></div><button type="button" id="scP">📸 ถ่ายรูป QR แทน</button></div></div>
 <div id="inst" hidden role="dialog" aria-label="ติดตั้งแอป"></div>
@@ -65,7 +65,7 @@ var APP_URL = 'https://script.google.com/macros/s/AKfycbxGdiipCLLqtjuFpy9c-3I856
   var sp = document.getElementById('sMsg'), splash = document.getElementById('splash');
   if (!ok) { sp.innerHTML = '<div id="setup">ยังไม่ได้ตั้งลิงก์เว็บแอป<br>เปิดไฟล์ <b>index.html</b> แล้วแก้บรรทัด <b>APP_URL</b></div>'; return; }
   var f = document.createElement('iframe');
-  f.id = 'app'; f.title = 'Chinese Classrooms'; f.src = APP_URL;
+  f.id = 'app'; f.title = 'ห้องเรียนภาษาจีน'; f.src = APP_URL;
   f.setAttribute('allow', 'camera; microphone; fullscreen; clipboard-write; screen-wake-lock');
   var cur = 0, shown = false, app = null, appO = '';
   var standalone = (window.navigator.standalone === true) || (window.matchMedia && matchMedia('(display-mode: standalone), (display-mode: fullscreen)').matches);

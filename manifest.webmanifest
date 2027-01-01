@@ -1,6 +1,6 @@
 {
-  "name": "Chinese Classrooms",
-  "short_name": "Chinese Classrooms",
+  "name": "ห้องเรียนภาษาจีน",
+  "short_name": "ห้องเรียนภาษาจีน",
   "description": "ตรวจงาน ส่งงาน วิชาภาษาจีน โรงเรียนท่าใหม่ พูลสวัสดิ์ราษฎร์นุกูล",
   "lang": "th",
   "start_url": "./index.html",
