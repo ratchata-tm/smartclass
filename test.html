@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<title>ทดสอบหน้าจอ</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="ทดสอบจอ">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<style>
+html,body{margin:0;padding:0;background:#ff00ff;font-family:system-ui,sans-serif;overflow:hidden}
+/* แต่ละชั้นใช้หน่วยความสูงต่างกัน สีต่างกัน ดูว่าชั้นไหนไปสุดขอบจอ */
+.l{position:fixed;left:0;width:100%;box-sizing:border-box;color:#fff;font-weight:700;font-size:13px;padding:2px 6px}
+#fixed{top:0;bottom:0;background:#0a7d2c}            /* เต็มกรอบ fixed (เขียว) */
+#vh{top:0;height:100vh;width:33%;background:#c0392b}  /* 100vh (แดง) */
+#dvh{top:0;height:100dvh;left:33%;width:33%;background:#2471a3} /* 100dvh (น้ำเงิน) */
+#lvh{top:0;height:100lvh;left:66%;width:34%;background:#b7950b} /* 100lvh (เหลือง) */
+#bar{left:0;right:0;bottom:0;height:24px;background:#000;color:#0f0;z-index:9}  /* แถบดำชิดล่างสุด */
+#top{left:0;right:0;top:0;height:24px;background:#000;color:#0f0;z-index:9}
+#info{position:fixed;left:8px;right:8px;top:80px;z-index:10;background:rgba(0,0,0,.78);color:#fff;border-radius:10px;padding:8px 10px;font-size:13px;line-height:1.5;white-space:pre-wrap;word-break:break-all}
+#p{position:absolute;visibility:hidden;left:0;top:0;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
+</style>
+</head>
+<body>
+<div class="l" id="fixed"></div>
+<div class="l" id="vh">100vh</div>
+<div class="l" id="dvh">100dvh</div>
+<div class="l" id="lvh">100lvh</div>
+<div class="l" id="top">TOP ขอบบนของหน้า</div>
+<div class="l" id="bar">BOTTOM ขอบล่างของหน้า (fixed bottom:0)</div>
+<div id="info">กำลังวัด…</div>
+<div id="p"></div>
+<script>
+function rd() {
+  var p = document.getElementById('p'), cs = getComputedStyle(p), vv = window.visualViewport;
+  var d = document.documentElement;
+  var bar = document.getElementById('bar').getBoundingClientRect();
+  var t = [
+    'ถ่ายภาพหน้าจอนี้ส่งให้ผม',
+    'โหมดแอป (standalone): ' + (navigator.standalone === true ? 'ใช่' : 'ไม่ใช่') + ' / display-mode: ' + (matchMedia('(display-mode: standalone)').matches ? 'standalone' : 'browser'),
+    'innerWidth x innerHeight: ' + innerWidth + ' x ' + innerHeight,
+    'outerHeight: ' + outerHeight,
+    'screen: ' + screen.width + ' x ' + screen.height + '  availHeight: ' + screen.availHeight,
+    'visualViewport: ' + (vv ? Math.round(vv.width) + ' x ' + Math.round(vv.height) + ' scale ' + vv.scale : '-'),
+    'documentElement.clientHeight: ' + d.clientHeight,
+    'safe-area บน/ล่าง/ซ้าย/ขวา: ' + cs.paddingTop + ' / ' + cs.paddingBottom + ' / ' + cs.paddingLeft + ' / ' + cs.paddingRight,
+    'ขอบล่างของแถบดำอยู่ที่ y = ' + Math.round(bar.bottom) + ' (ควรเท่ากับ innerHeight)',
+    'devicePixelRatio: ' + devicePixelRatio,
+    'UA: ' + navigator.userAgent.replace(/^Mozilla\/5\.0 /, '').slice(0, 90)
+  ];
+  document.getElementById('info').textContent = t.join('\n');
+}
+addEventListener('load', rd); addEventListener('resize', rd); addEventListener('orientationchange', function () { setTimeout(rd, 300); });
+setInterval(rd, 1500);
+</script>
+</body>
+</html>
